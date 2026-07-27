@@ -176,3 +176,11 @@ confirmation. Clearing the profile also removes imported résumé knowledge.
 7. Provider-specific credentials, model discovery and consent — complete
 8. Profile-grounded AI suggestions for safe empty fields — complete
 9. Additional document-grounded sources and portal-specific dropdown modules
+
+## License
+
+FormMate's original source code is available under the
+[MIT License](LICENSE). Bundled third-party libraries and data files remain
+under their respective licenses. See
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and the license files inside
+`vendor/`.
