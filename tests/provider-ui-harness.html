@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FormMate provider settings harness</title>
+    <link rel="stylesheet" href="../options/options.css">
+  </head>
+  <body>
+    <main>
+      <button id="add-ai-button" type="button"><span>+</span> Add AI</button>
+      <section id="ai-config-panel" class="ai-config-panel">
+        <div class="ai-panel-heading">
+          <div>
+            <span class="eyebrow">MODULAR AI PROVIDER</span>
+            <h2>Connect your AI</h2>
+            <p>Provider-switching regression harness.</p>
+          </div>
+          <span id="ai-connection-badge" class="connection-badge">Not connected</span>
+        </div>
+        <div class="ai-config-grid">
+          <label>Provider
+            <select id="ai-provider">
+              <option value="openai">OpenAI API</option>
+              <option value="anthropic">Claude by Anthropic</option>
+              <option value="ollama">Ollama — local computer</option>
+            </select>
+          </label>
+          <label><span id="ai-endpoint-label">Endpoint</span>
+            <input id="ai-endpoint" type="url">
+          </label>
+          <label id="ai-key-row" class="wide">
+            <span id="ai-key-label">API key</span>
+            <input id="ai-api-key" type="password">
+            <small id="ai-key-help"></small>
+          </label>
+          <label class="wide">Model
+            <select id="ai-model" disabled><option value="">Load models</option></select>
+            <small id="ai-model-help"></small>
+          </label>
+          <label class="wide">
+            <span id="ai-embedding-label">RAG retrieval</span>
+            <select id="ai-embedding-model" disabled><option value="">Lexical</option></select>
+            <small id="ai-embedding-help"></small>
+          </label>
+          <div id="ai-cloud-consent-row" class="cloud-consent wide" hidden>
+            <label>
+              <input id="ai-cloud-consent" type="checkbox">
+              <span id="ai-cloud-consent-text"></span>
+            </label>
+          </div>
+        </div>
+        <div class="ai-actions">
+          <button id="test-ai-connection" type="button">Test connection</button>
+          <button id="save-ai-connection" type="button" disabled>Save and enable AI</button>
+          <button id="disable-ai" type="button" hidden>Disable AI</button>
+        </div>
+        <p class="local-network-note">Local network help</p>
+        <p id="ai-cloud-note" class="cloud-note" hidden></p>
+        <p id="ai-config-status" class="import-status" role="status"></p>
+        <details id="ollama-help">
+          <summary>Ollama connection help</summary>
+          <code id="ollama-origin-value"></code>
+          <code id="ollama-setup-command"></code>
+          <button id="copy-ollama-command" type="button">Copy setup command</button>
+        </details>
+      </section>
+    </main>
+    <script>
+      globalThis.chrome = {
+        runtime: {
+          getURL() { return "chrome-extension://formmate/"; },
+          async sendMessage(message) {
+            if (message.type === "FORMMATE_AI_GET_CONFIG") {
+              return {
+                ok: true,
+                config: {
+                  providerId: "ollama",
+                  endpoint: "http://127.0.0.1:11434",
+                  model: "",
+                  embeddingModel: "",
+                  allowCloud: false,
+                  enabled: false,
+                  hasApiKey: false
+                },
+                providerConfigs: {
+                  openai: {
+                    providerId: "openai",
+                    endpoint: "https://api.openai.com/v1",
+                    model: "gpt-test",
+                    embeddingModel: "text-embedding-test",
+                    allowCloud: true,
+                    enabled: true,
+                    hasApiKey: true
+                  },
+                  anthropic: {
+                    providerId: "anthropic",
+                    endpoint: "https://api.anthropic.com/v1",
+                    model: "claude-test",
+                    embeddingModel: "",
+                    allowCloud: true,
+                    enabled: true,
+                    hasApiKey: true
+                  }
+                }
+              };
+            }
+            if (message.type === "FORMMATE_AI_LIST_MODELS") {
+              if (message.config.providerId === "openai") {
+                return {
+                  ok: true,
+                  models: [
+                    { id: "gpt-test", label: "GPT test", size: 0, parameters: "OpenAI" },
+                    { id: "text-embedding-test", label: "Embedding test", size: 0, parameters: "OpenAI" }
+                  ]
+                };
+              }
+              if (message.config.providerId === "anthropic") {
+                return {
+                  ok: true,
+                  models: [
+                    { id: "claude-test", label: "Claude test", size: 0, parameters: "Anthropic" }
+                  ]
+                };
+              }
+              return {
+                ok: true,
+                models: [{ id: "llama-test", label: "Llama test", size: 1000, parameters: "3B" }]
+              };
+            }
+            return { ok: true, config: message.config, message: "Saved." };
+          }
+        }
+      };
+    </script>
+    <script src="../options/ai-config.js"></script>
+  </body>
+</html>

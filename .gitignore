@@ -1,0 +1,21 @@
+# Credentials and local settings
+.env
+.env.*
+*.key
+*.pem
+*.p12
+
+# Generated development output
+node_modules/
+coverage/
+dist/
+*.zip
+*.crx
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+

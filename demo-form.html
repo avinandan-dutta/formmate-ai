@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FormMate test application</title>
+    <style>
+      body { max-width: 620px; margin: 48px auto; padding: 0 20px; font-family: system-ui, sans-serif; color: #172033; }
+      form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      label { display: grid; gap: 6px; font-weight: 650; }
+      input, select, textarea { padding: 11px; border: 1px solid #bac1cf; border-radius: 8px; font: inherit; }
+      .wide { grid-column: 1 / -1; }
+      button { width: max-content; padding: 11px 16px; border: 0; border-radius: 8px; background: #172033; color: white; }
+      p { color: #667085; }
+    </style>
+  </head>
+  <body>
+    <h1>Example job application</h1>
+    <p>This page is only for testing FormMate. The button does not submit anything.</p>
+    <form onsubmit="event.preventDefault()">
+      <label>
+        Given name
+        <input name="candidateGivenName" autocomplete="given-name">
+      </label>
+      <label>
+        Family name
+        <input name="candidateSurname" autocomplete="family-name">
+      </label>
+      <label class="wide">
+        Full legal name
+        <input name="candidateLegalName" autocomplete="name">
+      </label>
+      <label class="wide">
+        Email address
+        <input name="contactEmail" type="email" autocomplete="email">
+      </label>
+      <label>
+        Mobile number
+        <input name="mobileTelephone" type="tel" autocomplete="tel">
+      </label>
+      <label>
+        Current job title
+        <input name="currentPosition" autocomplete="organization-title">
+      </label>
+      <label>
+        Current employer
+        <input name="currentEmployer" autocomplete="organization">
+      </label>
+      <label>
+        Expected salary
+        <input name="expectedCompensation" type="number">
+      </label>
+      <label class="wide">
+        LinkedIn profile
+        <input name="linkedinProfile" type="url">
+      </label>
+      <label class="wide">
+        Briefly explain which parts of your background are most relevant
+        <textarea name="relevantBackground" rows="4" maxlength="600"></textarea>
+      </label>
+      <label class="wide">
+        Choose the area that best matches your background
+        <select name="backgroundArea">
+          <option value="">Choose one</option>
+          <option value="analytics">Data Analytics</option>
+          <option value="software">Software Engineering</option>
+          <option value="sales">Sales</option>
+          <option value="operations">Operations</option>
+        </select>
+      </label>
+      <fieldset class="wide">
+        <legend>Are you legally authorized to work in this country?</legend>
+        <label><input name="workAuthorization" type="radio" value="yes"> Yes</label>
+        <label><input name="workAuthorization" type="radio" value="no"> No</label>
+      </fieldset>
+      <button type="submit">Submit (disabled demo)</button>
+    </form>
+  </body>
+</html>

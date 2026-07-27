@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FormMate in-page assistant test</title>
+    <style>
+      :root {
+        color: #172033;
+        background: #f4f6fa;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 42px 24px 100px; }
+      main {
+        width: min(760px, 100%);
+        margin: 0 auto;
+        padding: 34px;
+        border: 1px solid #e1e5ed;
+        border-radius: 20px;
+        background: white;
+        box-shadow: 0 16px 44px rgb(29 39 66 / 8%);
+      }
+      h1 { margin: 0; font-size: 30px; letter-spacing: -.03em; }
+      .intro { margin: 8px 0 28px; color: #667085; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      label { display: grid; gap: 7px; color: #344054; font-size: 13px; font-weight: 700; }
+      .wide { grid-column: 1 / -1; }
+      input, select, textarea {
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 13px;
+        border: 1px solid #cfd5df;
+        border-radius: 11px;
+        background: white;
+        color: #172033;
+        font: inherit;
+      }
+      textarea { min-height: 120px; resize: vertical; }
+      .submit {
+        margin-top: 22px;
+        padding: 12px 20px;
+        border: 0;
+        border-radius: 11px;
+        background: #172033;
+        color: white;
+        font: inherit;
+        font-weight: 750;
+      }
+      .portal-field {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(150px, .7fr) minmax(260px, 1.3fr);
+        gap: 18px;
+        align-items: center;
+        padding: 18px 0;
+        border-top: 1px solid #e4e7ec;
+      }
+      .portal-field h2 {
+        grid-column: 1 / -1;
+        margin: 0;
+        font-size: 15px;
+        letter-spacing: .01em;
+      }
+      .portal-field p { margin: 0; color: #667085; }
+      .portal-control-shell { display: contents; }
+      .test-control {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        z-index: 10;
+        padding: 7px 10px;
+        border: 1px solid #d7dce6;
+        border-radius: 8px;
+        background: white;
+        color: #50586b;
+        font: 600 11px/1 system-ui, sans-serif;
+      }
+      #move-formmate-test { left: 132px; }
+      #focus-formmate-test { left: 278px; }
+      @media (max-width: 620px) {
+        body { padding: 16px 12px 90px; }
+        main { padding: 22px 18px; }
+        .grid { grid-template-columns: 1fr; }
+        .wide { grid-column: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <button id="start-formmate-test" class="test-control" type="button">Run FormMate test</button>
+    <button id="move-formmate-test" class="test-control" type="button">Move FormMate left</button>
+    <button id="focus-formmate-test" class="test-control" type="button">Focus FormMate</button>
+    <main>
+      <h1>Senior Data Scientist application</h1>
+      <p class="intro">Test page only. The submit button records a test flag and sends nothing.</p>
+      <form id="application">
+        <div class="grid">
+          <label>
+            First name
+            <input id="first-name" name="first_name" autocomplete="given-name" value="My typed name">
+          </label>
+          <div class="portal-input-block">
+            <span>Last name</span>
+            <input id="last-name" name="candidate_response_02">
+          </div>
+          <label class="wide">
+            Email address
+            <input id="email" name="email" type="email" autocomplete="email">
+          </label>
+          <label class="wide">
+            Address
+            <input id="address" name="address" autocomplete="street-address">
+          </label>
+          <label>
+            City
+            <input id="city" name="city" autocomplete="address-level2">
+          </label>
+          <label>
+            Province
+            <input id="province" name="province" autocomplete="address-level1">
+          </label>
+          <label>
+            Postal Code
+            <input id="postal-code" name="postal_code" autocomplete="postal-code">
+          </label>
+          <label>
+            Country
+            <select id="country" name="country" autocomplete="country-name">
+              <option value="">Choose</option>
+              <option value="IN">India</option>
+              <option value="US">United States</option>
+            </select>
+          </label>
+          <label>
+            Current CTC
+            <input id="salary" name="current_ctc">
+          </label>
+          <fieldset class="wide">
+            <legend>Do you have 3+ years of experience working on AI/Machine Learning?</legend>
+            <label><input type="radio" name="three_years_ai" value="yes"> Yes</label>
+            <label><input type="radio" name="three_years_ai" value="no"> No</label>
+          </fieldset>
+          <label class="wide">
+            Why are you interested in joining Noora Health?
+            <textarea id="motivation" name="motivation_noora"></textarea>
+          </label>
+          <label class="wide">
+            Why do you want to work in the non-profit sector rather than the corporate world?
+            <textarea id="nonprofit-motivation" name="sector_motivation"></textarea>
+          </label>
+          <section class="portal-field">
+            <h2>SKILLS :</h2>
+            <div class="portal-control-shell">
+              <div class="portal-control-shell">
+                <div class="portal-control-shell">
+                  <div class="portal-control-shell">
+                    <div class="portal-control-shell">
+                      <p>Separate each skill with a comma.</p>
+                      <div>
+                        <textarea id="opaque-portal-control" name="candidate_response_47"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <label>
+            Degree
+            <select id="degree" name="education_level">
+              <option value="PLEASE_SELECT">Please Select</option>
+              <option value="BACHELORS">Bachelor's Degree</option>
+              <option value="MASTERS">Master's Degree</option>
+              <option value="DOCTORATE">Doctorate</option>
+            </select>
+          </label>
+          <label>
+            Field of study
+            <select id="field-of-study" name="study_area">
+              <option value="Please Select">Please Select</option>
+              <option value="COMPUTER_SCIENCE">Computer Science</option>
+              <option value="DATA_SCIENCE_ANALYTICS">Data Science and Analytics</option>
+              <option value="ARTS">Arts</option>
+            </select>
+          </label>
+          <label>
+            Desired Pay
+            <input id="desired-pay" name="desired_pay">
+          </label>
+          <label>
+            Interview date
+            <input id="interview-date" name="interview_date" type="text" value="Jul 26, 2026">
+          </label>
+        </div>
+        <button class="submit" type="submit">Submit application</button>
+      </form>
+    </main>
+
+    <script>
+      const rememberedLauncherPosition = JSON.parse(
+        sessionStorage.getItem("formMateLauncherPosition") || "null"
+      );
+      const harnessParameters = new URLSearchParams(location.search);
+      const harnessAiError = harnessParameters.get("aiError");
+      const harnessAiPartial = harnessParameters.get("aiPartial") === "1";
+      const simulatePortalRerender = harnessParameters.get("rerender") === "1";
+      const mockStore = {
+        formMateProfile: harnessAiError
+          ? {
+              professionalSummary: "Data scientist who builds reliable analytics and machine-learning products."
+            }
+          : {
+              firstName: "Jordan",
+              lastName: "Lee",
+              email: "jordan.lee@example.com",
+              addressLine1: "42 Example Avenue",
+              city: "Sample City",
+              state: "Example State",
+              postalCode: "12345",
+              country: "United States",
+              currentSalary: "90000",
+              currentJobTitle: "Data Scientist",
+              yearsExperience: "2.7",
+              degree: "Master of Science (MSc)",
+              fieldOfStudy: "Data Science",
+              desiredSalary: "120000",
+              professionalSummary: "Data scientist who builds reliable analytics and machine-learning products.",
+              skills: "Python, SQL, machine learning, statistics and stakeholder communication"
+            },
+        formMateProfileLayout: {
+          version: 1,
+          hiddenStandardFields: [],
+          sections: []
+        },
+        formMateLauncherPosition: rememberedLauncherPosition
+      };
+      const messageListeners = [];
+      window.__FORMMATE_TEST_OPEN_SHADOW = true;
+      window.chrome = {
+        storage: {
+          local: {
+            get: async (keys) => Object.fromEntries(
+              (Array.isArray(keys) ? keys : [keys]).map((key) => [key, mockStore[key]])
+            ),
+            set: async (values) => {
+              Object.assign(mockStore, values);
+              if (values.formMateLauncherPosition) {
+                sessionStorage.setItem(
+                  "formMateLauncherPosition",
+                  JSON.stringify(values.formMateLauncherPosition)
+                );
+              }
+            }
+          }
+        },
+        runtime: {
+          onMessage: {
+            addListener: (listener) => messageListeners.push(listener)
+          },
+          openOptionsPage: async () => {},
+          sendMessage: async (message) => {
+            if (message.type === "FORMMATE_AI_GET_CONFIG") {
+              return {
+                ok: true,
+                config: { enabled: true, model: "test-model", providerId: "ollama" }
+              };
+            }
+            if (message.type === "FORMMATE_AI_ANSWER_FIELDS") {
+              await new Promise((resolve) => setTimeout(resolve, 900));
+              if (simulatePortalRerender) {
+                ["motivation", "nonprofit-motivation"].forEach((id) => {
+                  const field = document.getElementById(id);
+                  field?.replaceWith(field.cloneNode(true));
+                });
+              }
+              if (harnessAiError === "json") {
+                return {
+                  ok: false,
+                  error: "Expected ',' or ']' after array element in JSON at position 376 (line 1 column 377)"
+                };
+              }
+              const generatedSuggestions = (message.payload.fields || [])
+                .filter((field) =>
+                  field.label.includes("interested") ||
+                  field.label.includes("non-profit")
+                )
+                .map((field) => ({
+                  id: field.id,
+                  value: field.label.includes("non-profit")
+                    ? "I want to apply my analytics and machine-learning skills where reliable evidence can improve public-health outcomes and support communities at scale."
+                    : "I am interested in applying my Python, SQL and machine-learning experience to help Noora Health build reliable, measurable public-health programs.",
+                  displayValue: field.label.includes("non-profit")
+                    ? "I want to apply my analytics and machine-learning skills where reliable evidence can improve public-health outcomes and support communities at scale."
+                    : "I am interested in applying my Python, SQL and machine-learning experience to help Noora Health build reliable, measurable public-health programs.",
+                  confidence: 0.91,
+                  reason: "Grounded in professional summary and skills.",
+                  evidenceKeys: ["professionalSummary", "skills"],
+                  evidenceLabels: ["Professional summary", "Skills"]
+                }));
+              const failedField = harnessAiPartial
+                ? (message.payload.fields || []).find((field) =>
+                  field.label.includes("non-profit")
+                )
+                : null;
+              return {
+                ok: true,
+                suggestions: harnessAiPartial
+                  ? generatedSuggestions.filter((suggestion) => suggestion.id !== failedField?.id)
+                  : generatedSuggestions,
+                diagnostics: {
+                  attemptedFields: (message.payload.fields || []).length,
+                  answerableFields: (message.payload.fields || []).length,
+                  succeededFields: harnessAiPartial
+                    ? Math.max(0, generatedSuggestions.length - 1)
+                    : generatedSuggestions.length,
+                  retryCount: harnessAiPartial ? 1 : 0,
+                  failures: failedField
+                    ? [{
+                      id: failedField.id,
+                      label: failedField.label,
+                      code: "timeout",
+                      message: "Ollama took too long to respond."
+                    }]
+                    : []
+                }
+              };
+            }
+            return { ok: false, error: "Unsupported test message." };
+          }
+        }
+      };
+      document.querySelector("#application").addEventListener("submit", (event) => {
+        event.preventDefault();
+        document.body.dataset.submitted = "true";
+      });
+    </script>
+    <script src="../shared/field-schema.js"></script>
+    <script src="../shared/matcher.js"></script>
+    <script src="../shared/profile-intelligence.js"></script>
+    <script src="../shared/profile-layout.js"></script>
+    <script src="../content/content.js"></script>
+    <script src="../content/ai-control-layout.js"></script>
+    <script src="../content/ai-field-assist.js"></script>
+    <script src="../content/in-page-assistant.js"></script>
+    <script>
+      document.querySelector("#focus-formmate-test").addEventListener("click", (event) => {
+        event.currentTarget.hidden = true;
+        const launcher = document
+          .querySelector("#formmate-page-assistant-root")
+          .shadowRoot
+          .querySelector(".launcher");
+        launcher.focus({ preventScroll: true });
+      });
+      document.querySelector("#move-formmate-test").addEventListener("click", async (event) => {
+        event.currentTarget.hidden = true;
+        const root = document.querySelector("#formmate-page-assistant-root").shadowRoot;
+        const launcher = root.querySelector(".launcher");
+        const rect = launcher.getBoundingClientRect();
+        const pointer = {
+          bubbles: true,
+          pointerId: 41,
+          pointerType: "mouse",
+          isPrimary: true,
+          button: 0
+        };
+        launcher.dispatchEvent(new PointerEvent("pointerdown", {
+          ...pointer,
+          clientX: rect.right - 20,
+          clientY: rect.top + 20
+        }));
+        launcher.dispatchEvent(new PointerEvent("pointermove", {
+          ...pointer,
+          clientX: 42,
+          clientY: 280
+        }));
+        launcher.dispatchEvent(new PointerEvent("pointerup", {
+          ...pointer,
+          clientX: 42,
+          clientY: 280
+        }));
+        await new Promise((resolve) => setTimeout(resolve, 320));
+      });
+      document.querySelector("#start-formmate-test").addEventListener("click", async (event) => {
+        event.currentTarget.hidden = true;
+        await globalThis.FormMateInPageAssistant.run();
+      });
+    </script>
+  </body>
+</html>

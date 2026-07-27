@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FormMate AI</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="logo" aria-hidden="true">F</div>
+        <div>
+          <h1>FormMate AI</h1>
+          <p>Fill on the page. Review before submitting.</p>
+        </div>
+      </header>
+
+      <section id="profile-state" class="status" aria-live="polite">
+        Checking your profile…
+      </section>
+
+      <button id="scan-button" class="primary" type="button">
+        Fill this page
+      </button>
+      <button id="settings-button" class="secondary" type="button">
+        Edit my profile
+      </button>
+
+      <p id="message" class="message" aria-live="polite"></p>
+    </main>
+    <script src="../shared/field-schema.js"></script>
+    <script src="../ai/knowledge-store.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

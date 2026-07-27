@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FormMate profile UI regression harness</title>
+    <link rel="stylesheet" href="../options/options.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="eyebrow">FORMMATE TEST</span>
+        <h1>Your reusable profile</h1>
+        <p>Browser regression harness for connected fields and validation.</p>
+        <div class="profile-meter" aria-live="polite">
+          <span id="profile-count">0 details saved</span>
+          <div><i id="profile-progress"></i></div>
+        </div>
+      </header>
+      <form id="profile-form" novalidate>
+        <div class="search-row">
+          <label for="field-search">Find a profile field</label>
+          <input id="field-search" type="search">
+        </div>
+        <div id="profile-sections"></div>
+        <div class="actions">
+          <button class="primary" type="submit">Save profile</button>
+          <button id="clear-button" class="danger" type="button">Clear profile</button>
+          <span id="save-message" role="status"></span>
+        </div>
+      </form>
+    </main>
+    <script>
+      const testParameters = new URLSearchParams(location.search);
+      const memory = {
+        formMateProfile: {
+          currentSalary: "1200000",
+          currentSalaryCurrency: "INR",
+          custom_ctc: "1200000"
+        },
+        formMateProfileLayout: {
+          version: 1,
+          hiddenStandardFields: [],
+          sections: [
+            {
+              id: "current_employment_custom",
+              name: "Current employment",
+              fields: [
+                { id: "ctc", label: "CTC", type: "number" }
+              ],
+              groups: []
+            }
+          ]
+        }
+      };
+      if (testParameters.has("invalidStep")) {
+        memory.formMateProfile.travelPercentage = "2.5";
+      }
+      globalThis.__formMateTestMemory = memory;
+      globalThis.chrome = {
+        storage: {
+          local: {
+            async get(keys) {
+              if (typeof keys === "string") return { [keys]: memory[keys] };
+              if (Array.isArray(keys)) {
+                return Object.fromEntries(keys.map((key) => [key, memory[key]]));
+              }
+              return { ...memory };
+            },
+            async set(values) {
+              if (testParameters.has("failStorage")) {
+                throw new Error("Extension context invalidated.");
+              }
+              Object.assign(memory, values);
+            },
+            async remove(keys) {
+              (Array.isArray(keys) ? keys : [keys]).forEach((key) => delete memory[key]);
+            }
+          }
+        }
+      };
+    </script>
+    <script src="../shared/field-schema.js"></script>
+    <script src="../shared/profile-intelligence.js"></script>
+    <script src="../shared/profile-layout.js"></script>
+    <script src="../ai/knowledge-store.js"></script>
+    <script src="../options/options.js"></script>
+  </body>
+</html>
